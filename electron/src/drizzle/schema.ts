@@ -61,3 +61,6 @@ export type NewSetting = typeof settings.$inferInsert;
 
 // Fork-specific tables (legal aid matter tracking). Kept in their own file — see legalAid.schema.ts.
 export * from './legalAid.schema';
+
+// Fork-specific table (Phase 1b UIA capture). Kept in its own file — see uiaCapture.schema.ts.
+export * from './uiaCapture.schema';

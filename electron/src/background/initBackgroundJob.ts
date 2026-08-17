@@ -1,6 +1,7 @@
 import { dbClient } from '../drizzle/dbClient';
 import { logManager } from '../utils/log-manager';
 import { watchMatterMatching, watchMatterMatchingCleanup } from './matterMatching/watchMatterMatching';
+import { watchUiaCapture, watchUiaCaptureCleanup } from './uiaCapture/watchUiaCapture';
 import { watchForBreakNotification, watchForBreakNotificationCleanup } from './watchBreak/watchForBreakNotification';
 import { watchAndPropagateState, watchAndPropagateStateCleanup } from './watchStates/watchAndPropagateState';
 import { watchForIdleState, watchForIdleStateCleanup } from './watchStates/watchForIdleState';
@@ -32,6 +33,7 @@ export async function initBackgroundJob() {
     watchForBreakNotification();
 
     watchMatterMatching();
+    watchUiaCapture();
 }
 
 export async function cleanupBackgroundJob() {
@@ -48,4 +50,5 @@ export async function cleanupBackgroundJob() {
     watchForBreakNotificationCleanup();
 
     watchMatterMatchingCleanup();
+    watchUiaCaptureCleanup();
 }

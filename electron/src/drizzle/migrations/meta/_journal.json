@@ -15,6 +15,13 @@
       "when": 1786585064814,
       "tag": "0001_flowery_calypso",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1787002587285,
+      "tag": "0002_striped_pete_wisdom",
+      "breakpoints": true
     }
   ]
 }

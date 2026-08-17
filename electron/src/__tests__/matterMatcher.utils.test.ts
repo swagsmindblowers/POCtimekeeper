@@ -87,4 +87,56 @@ describe('matchItemToMatter', () => {
 
         expect(result).toBeNull();
     });
+
+    describe('with UIA-extracted entities', () => {
+        it('matches on an extracted matter ref even with a blank title', () => {
+            const result = matchItemToMatter({ title: '', extractedMatterRef: 'PA-63550-2025' }, matters);
+
+            expect(result).toEqual({ matterId: 1, matchedText: 'PA-63550-2025', matchType: MatterMatchType.CaseReference });
+        });
+
+        it('tolerates formatting differences in the extracted ref too', () => {
+            const result = matchItemToMatter({ title: '', extractedMatterRef: 'PA/63550/2025' }, matters);
+
+            expect(result?.matterId).toBe(1);
+            expect(result?.matchType).toBe(MatterMatchType.CaseReference);
+        });
+
+        it('prefers an extracted matter ref over a conflicting title-based match', () => {
+            // Title alone would match matter 2 (Jones) on keyword, but the content itself says matter 1.
+            const result = matchItemToMatter(
+                { title: 'legal aid app notes', extractedMatterRef: 'PA-63550-2025' },
+                matters,
+            );
+
+            expect(result).toEqual({ matterId: 1, matchedText: 'PA-63550-2025', matchType: MatterMatchType.CaseReference });
+        });
+
+        it('matches on an already-resolved extracted client hint', () => {
+            const result = matchItemToMatter({ title: '', extractedClientHint: 'Smith' }, matters);
+
+            expect(result).toEqual({ matterId: 1, matchedText: 'Smith', matchType: MatterMatchType.Keyword });
+        });
+
+        it('ignores an extracted client hint that no longer matches any matter', () => {
+            const result = matchItemToMatter({ title: '', extractedClientHint: 'Nobody' }, matters);
+
+            expect(result).toBeNull();
+        });
+
+        it('falls back to a hint using the extracted ref when nothing else matches', () => {
+            const result = matchItemToMatter({ title: '', extractedMatterRef: 'IM/99999/2025' }, matters);
+
+            expect(result).toEqual({ matterId: null, matchedText: 'IM/99999/2025', matchType: MatterMatchType.Hint });
+        });
+
+        it('ignores extracted entities from archived matters', () => {
+            expect(matchItemToMatter({ title: '', extractedMatterRef: 'PA-ARCHIVED-2023' }, matters)).toEqual({
+                matterId: null,
+                matchedText: 'PA-ARCHIVED-2023',
+                matchType: MatterMatchType.Hint,
+            });
+            expect(matchItemToMatter({ title: '', extractedClientHint: 'Old Client' }, matters)).toBeNull();
+        });
+    });
 });

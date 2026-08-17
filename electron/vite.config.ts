@@ -16,7 +16,17 @@ function copyMigrationsNow() {
     console.log('✓ Drizzle migrations copied to dist-electron');
 }
 
+// Same rationale as copyMigrationsNow — the UIA capture script is spawned at runtime
+// via a path next to the running bundle, so it needs to sit alongside dist-electron/index.js.
+function copyUiaScriptNow() {
+    const srcFile = resolve(__dirname, 'scripts/read-focused-window-uia.ps1');
+    const destFile = resolve(__dirname, 'dist-electron/read-focused-window-uia.ps1');
+    fs.copySync(srcFile, destFile, { overwrite: true });
+    console.log('✓ UIA capture script copied to dist-electron');
+}
+
 copyMigrationsNow();
+copyUiaScriptNow();
 
 export default defineConfig({
     plugins: [

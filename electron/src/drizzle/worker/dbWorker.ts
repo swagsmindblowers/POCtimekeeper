@@ -7,6 +7,7 @@ import { matterTagService } from './queries/matter-tag-service';
 import { settingsService } from './queries/settings-service';
 import { trackItemService } from './queries/track-item-service';
 import { trackItemDb } from './queries/trackItem.db';
+import { uiaExtractionService } from './queries/uia-extraction-service';
 
 const actions: {
     [K in keyof WorkerServices]: (...args: WorkerActionArgs[K]) => Promise<WorkerActionReturns[K]>;
@@ -19,6 +20,7 @@ const actions: {
     dbService,
     matterService,
     matterTagService,
+    uiaExtractionService,
 );
 
 parentPort!.on(

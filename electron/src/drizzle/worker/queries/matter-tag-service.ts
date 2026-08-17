@@ -15,6 +15,8 @@ export interface MatchableTrackItem {
     app: string;
     title: string | null;
     url: string | null;
+    beginDate: number;
+    endDate: number;
 }
 
 export interface ReviewItem {
@@ -34,7 +36,14 @@ export interface ReviewItem {
 
 async function findTrackItemsPendingMatch(sinceMs: number): Promise<MatchableTrackItem[]> {
     const rows = await db
-        .select({ id: trackItems.id, app: trackItems.app, title: trackItems.title, url: trackItems.url })
+        .select({
+            id: trackItems.id,
+            app: trackItems.app,
+            title: trackItems.title,
+            url: trackItems.url,
+            beginDate: trackItems.beginDate,
+            endDate: trackItems.endDate,
+        })
         .from(trackItems)
         .leftJoin(matterTags, eq(matterTags.trackItemId, trackItems.id))
         .where(
@@ -50,7 +59,14 @@ async function findTrackItemsPendingMatch(sinceMs: number): Promise<MatchableTra
 
 async function findTrackItemsForRematch(sinceMs: number): Promise<MatchableTrackItem[]> {
     const rows = await db
-        .select({ id: trackItems.id, app: trackItems.app, title: trackItems.title, url: trackItems.url })
+        .select({
+            id: trackItems.id,
+            app: trackItems.app,
+            title: trackItems.title,
+            url: trackItems.url,
+            beginDate: trackItems.beginDate,
+            endDate: trackItems.endDate,
+        })
         .from(trackItems)
         .leftJoin(matterTags, eq(matterTags.trackItemId, trackItems.id))
         .where(
